@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI StudyMate — a simple AI-powered study assistant.">
+  <title>AI StudyMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">✦</span>
+        <span>StudyMate</span>
+      </a>
+      <div class="side-label">YOUR WORKSPACE</div>
+      <button class="nav-item active" type="button" data-mode="chat"><span>✧</span> AI Assistant</button>
+      <button class="nav-item" type="button" data-mode="summarize"><span>≡</span> Summarizer</button>
+      <button class="nav-item" type="button" data-mode="quiz"><span>▤</span> Quiz Generator</button>
+      <button class="nav-item" type="button" data-mode="explain"><span>◎</span> Explain a Topic</button>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <span class="tip-icon">✦</span>
+          <strong>Small steps, big progress.</strong>
+          <p>Ask questions, revise notes, and learn at your own pace.</p>
+        </div>
+        <span class="version">AI StudyMate · Student project</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✦</span> StudyMate</div>
+        <span class="top-note">YOUR PERSONAL LEARNING SPACE</span>
+        <span class="status"><span class="status-dot"></span> Ready to learn</span>
+      </header>
+
+      <section class="workspace">
+        <div class="welcome">
+          <div class="eyebrow">LEARN SOMETHING NEW TODAY</div>
+          <h1 id="page-title">What are we learning <span>today?</span></h1>
+          <p id="page-subtitle">Ask a question and let your AI study partner help you understand it.</p>
+        </div>
+
+        <div class="mode-strip" aria-label="Choose a study tool">
+          <button class="mode-chip selected" type="button" data-mode="chat">✧ <span>Ask AI</span></button>
+          <button class="mode-chip" type="button" data-mode="summarize">≡ <span>Summarize</span></button>
+          <button class="mode-chip" type="button" data-mode="quiz">▤ <span>Make a quiz</span></button>
+          <button class="mode-chip" type="button" data-mode="explain">◎ <span>Explain topic</span></button>
+        </div>
+
+        <section class="composer-card">
+          <label for="prompt-input" id="input-label">YOUR QUESTION</label>
+          <textarea id="prompt-input" maxlength="5000" placeholder="For example: Explain the difference between supervised and unsupervised learning..."></textarea>
+          <div class="composer-footer">
+            <span id="char-count">0 / 5000</span>
+            <button id="generate-btn" class="generate-btn" type="button">
+              <span id="button-text">Generate response</span><span aria-hidden="true"> ↗</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="suggestions" id="suggestions">
+          <span class="suggestion-label">TRY ASKING</span>
+          <button type="button" class="suggestion">Explain Python loops with examples</button>
+          <button type="button" class="suggestion">Summarize the basics of cloud computing</button>
+          <button type="button" class="suggestion">Create a quiz on operating systems</button>
+        </div>
+
+        <section class="response-section" id="response-section" aria-live="polite" hidden>
+          <div class="response-heading">
+            <div><span class="response-spark">✦</span><strong>YOUR AI RESPONSE</strong></div>
+            <button id="copy-btn" class="copy-btn" type="button">Copy response</button>
+          </div>
+          <div id="loading" class="loading" hidden><span class="spinner"></span><span>Please wait...</span></div>
+          <div id="error-box" class="error-box" role="alert" hidden></div>
+          <pre id="answer" class="answer" hidden></pre>
+        </section>
+
+        <footer class="footer">Made for curious minds <span>✦</span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.1/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
