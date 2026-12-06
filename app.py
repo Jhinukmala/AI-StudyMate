@@ -51,7 +51,7 @@ def generate():
     "temperature": 0.4,
     "max_output_tokens": 1200,
     "thinking_config": {
-        "thinking_level": "minimal"
+        "thinking_level": "low"
     }
 }
         )
